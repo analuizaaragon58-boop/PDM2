@@ -2,8 +2,11 @@ package com.example.projetopdmii;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.os.Handler;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.Button;
 import android.widget.ProgressBar;
 import android.widget.RadioButton;
@@ -15,6 +18,7 @@ import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.Insets;
+import androidx.core.os.HandlerKt;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -23,20 +27,22 @@ import com.google.android.material.navigation.NavigationView;
 
 import java.util.ArrayList;
 
-public class TelaQuiz extends AppCompatActivity {
+public class TelaQuiz extends AppCompatActivity implements View.OnClickListener, RadioGroup.OnCheckedChangeListener,Runnable{
 
     private DrawerLayout drawerLayout;
     private NavigationView navigationView;
     private Toolbar toolbar;
     private ActionBarDrawerToggle toggle;
 
-    private TextView textoAcertos, textoErros, textoPerguntas, perguntas;
+    private TextView textoAcertos, textoErros, textoPerguntas, perguntas, textoProgresso;
     private Button btnVerificar, btnPular;
     private RadioButton radioButton1, radioButton2, radioButton3, radioButton4;
     private RadioGroup radioGroup;
     private ProgressBar progressBar;
     private ArrayList<Perguntas> listaPerguntas;
-    private int QuantidadeAcertos, QuantidadeErros, Progresso, indicePerguntas;
+    private int quantidadeAcertos, quantidadeErros, progresso, indicePerguntas, respostaUsuario;
+    private Runnable runnable;
+    private Handler handler;
 
 
     @SuppressLint("MissingInflatedId")
@@ -51,6 +57,7 @@ public class TelaQuiz extends AppCompatActivity {
         });
         drawerLayout = findViewById(R.id.idDrawer4);
         navigationView = findViewById(R.id.navigationView4);
+        handler = new Handler();
         toolbar = findViewById(R.id.toolbar4);
         toggle = new ActionBarDrawerToggle(this, drawerLayout, toolbar, R.string.open, R.string.close);
         drawerLayout.addDrawerListener(toggle);
@@ -58,7 +65,7 @@ public class TelaQuiz extends AppCompatActivity {
         navigationView.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
             @Override
             public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
-                if (menuItem.getItemId() == R.id.idhome) {
+                if (menuItem.getItemId() == R.id.idTelaQuiz) {
                     drawerLayout.closeDrawers();
                     startActivity(new Intent(TelaQuiz.this, TelaHome.class));
                     return false;
@@ -73,6 +80,16 @@ public class TelaQuiz extends AppCompatActivity {
                 if (menuItem.getItemId() == R.id.idtela03) {
                     drawerLayout.closeDrawers();
                     startActivity(new Intent(TelaQuiz.this, Tela03.class));
+                    return true;
+                }
+                if (menuItem.getItemId() == R.id.idhome) {
+                    drawerLayout.closeDrawers();
+                    startActivity(new Intent(TelaQuiz.this, TelaHome.class));
+                    return true;
+                }
+                if (menuItem.getItemId() == R.id.idTelaSobre) {
+                    drawerLayout.closeDrawers();
+                    startActivity(new Intent(TelaQuiz.this, TelaSobre.class));
                     return true;
                 }
                 return false;
@@ -93,6 +110,12 @@ public class TelaQuiz extends AppCompatActivity {
         radioButton3 = findViewById(R.id.radioButton2);
         radioButton4 = findViewById(R.id.radioButton);
         radioGroup = findViewById(R.id.RadioGroup);
+        textoProgresso = findViewById(R.id.textView15);
+
+        btnVerificar.setOnClickListener(this);
+        btnPular.setOnClickListener(this);
+        radioGroup.setOnCheckedChangeListener(this);
+
 
         criarPerguntas();
 
@@ -130,9 +153,9 @@ public class TelaQuiz extends AppCompatActivity {
     }
 
     public void iniciarvariaveis() {
-        QuantidadeAcertos = 0;
-        QuantidadeErros = 0;
-        Progresso = 0;
+        quantidadeAcertos = 0;
+        quantidadeErros = 0;
+        progresso = 0;
         indicePerguntas = 0;
 
     }
@@ -143,6 +166,119 @@ public class TelaQuiz extends AppCompatActivity {
         radioButton2.setText(listaPerguntas.get(indicePerguntas).getAlternativa2());
         radioButton3.setText(listaPerguntas.get(indicePerguntas).getAlternativa3());
         radioButton4.setText(listaPerguntas.get(indicePerguntas).getAlternativa4());
+    }
+
+    public void atualizarPerguntas() {
+        perguntas.setText(listaPerguntas.get(indicePerguntas).getPergunta());
+        radioButton1.setText(listaPerguntas.get(indicePerguntas).getAlternativa1());
+        radioButton2.setText(listaPerguntas.get(indicePerguntas).getAlternativa2());
+        radioButton3.setText(listaPerguntas.get(indicePerguntas).getAlternativa3());
+        radioButton4.setText(listaPerguntas.get(indicePerguntas).getAlternativa4());
+
+        textoAcertos.setText("acertos:"+Integer.toString(quantidadeAcertos));
+        textoErros.setText("erros:"+Integer.toString(quantidadeErros));
+        textoPerguntas.setText("perguntas "+Integer.toString(indicePerguntas) + "/20");
+        textoProgresso.setText(Integer.toString(progresso)+"%");
+        progressBar.setProgress(progresso);
+
+    }
+
+
+
+    @Override
+    public void onClick(View view) {
+        if(view == btnVerificar) {
+            if(respostaUsuario == listaPerguntas.get(indicePerguntas).getGabarito()) {
+                quantidadeAcertos++;
+                indicePerguntas++;
+                progresso = indicePerguntas*100/20;
+
+                if (radioButton1.isChecked()){
+                    radioButton1.setBackgroundColor(Color.GREEN);
+                    handler.postDelayed(this,2000);
+                }
+                if (radioButton2.isChecked()){
+                    radioButton2.setBackgroundColor(Color.GREEN);
+                    handler.postDelayed(this,2000);
+                }
+                if (radioButton3.isChecked()){
+                    radioButton3.setBackgroundColor(Color.GREEN);
+                    handler.postDelayed(this,2000);
+                }
+                if (radioButton4.isChecked()){
+                    radioButton4.setBackgroundColor(Color.GREEN);
+                    handler.postDelayed(this,2000);
+                }
+
+
+
+            }
+
+            else {
+                quantidadeErros++;
+                indicePerguntas++;
+                if (radioButton1.isChecked()){
+                    radioButton1.setBackgroundColor(Color.RED);
+                    handler.postDelayed(this,2000);
+                }
+                if (radioButton2.isChecked()){
+                    radioButton2.setBackgroundColor(Color.RED);
+                    handler.postDelayed(this,2000);
+                }
+                if (radioButton3.isChecked()){
+                    radioButton3.setBackgroundColor(Color.RED);
+                    handler.postDelayed(this,2000);
+                }
+                if (radioButton4.isChecked()){
+                    radioButton4.setBackgroundColor(Color.RED);
+                    handler.postDelayed(this,2000);
+                }
+
+
+            }
+
+        }
+
+        if (view==btnPular){
+            indicePerguntas++;
+            atualizarPerguntas();
+        }
+    }
+
+    @Override
+    public void onCheckedChanged(@NonNull RadioGroup radioGroup, int i) {
+        if(i == R.id.radioButton4) {
+            respostaUsuario = 1;
+        }
+
+        if(i == R.id.radioButton3) {
+            respostaUsuario = 2;
+        }
+
+        if(i == R.id.radioButton2) {
+            respostaUsuario = 3;
+        }
+
+        if(i == R.id.radioButton) {
+            respostaUsuario = 4;
+        }
+    }
+
+    @Override
+    public void run() {
+        atualizarPerguntas();
+        radioButton1.setBackgroundColor(Color.WHITE);
+        radioButton2.setBackgroundColor(Color.WHITE);
+        radioButton3.setBackgroundColor(Color.WHITE);
+        radioButton4.setBackgroundColor(Color.WHITE);
+
+        radioButton1.setChecked(false);
+        radioButton2.setChecked(false);
+        radioButton3.setChecked(false);
+        radioButton4.setChecked(false);
+
+
+
 
 
     }

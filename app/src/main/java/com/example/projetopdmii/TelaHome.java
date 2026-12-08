@@ -44,25 +44,31 @@ public class TelaHome extends AppCompatActivity {
             public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
                 if (menuItem.getItemId() == R.id.idhome){
                     drawerLayout.closeDrawers();
-                    startActivity(new Intent(TelaHome.this, Tela03.class));
                     return false;
 
                 }
                 if (menuItem.getItemId() == R.id.idtela02){
                     drawerLayout.closeDrawers();
-                    startActivity(new Intent(TelaHome.this, Tela03.class));
+                    startActivity(new Intent(TelaHome.this, Tela02.class));
                     return true;
 
                 }
                 if (menuItem.getItemId() == R.id.idtela03){
-                    drawerLayout.closeDrawers();
+                    startActivity(new Intent(TelaHome.this, Tela03.class));
+                    return true;
 
 
                 }
                 if (menuItem.getItemId() == R.id.idTelaQuiz){
                     drawerLayout.closeDrawers();
                     startActivity(new Intent(TelaHome.this, TelaQuiz.class));
-                    return false;
+                    return true;
+
+                }
+                if (menuItem.getItemId() == R.id.idTelaSobre){
+                    drawerLayout.closeDrawers();
+                    startActivity(new Intent(TelaHome.this, TelaSobre.class));
+                    return true;
 
                 }
                 return false;

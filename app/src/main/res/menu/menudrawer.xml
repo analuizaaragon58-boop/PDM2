@@ -3,6 +3,7 @@
 
     <item
         android:id="@+id/idTelaQuiz"
+        android:icon="@drawable/quiz"
         android:title="Quiz" />
     <item
         android:id="@+id/idhome"
@@ -16,4 +17,8 @@
         android:id="@+id/idtela03"
         android:icon="@drawable/slideshow_24px"
         android:title="Slides" />
+    <item
+        android:id="@+id/idTelaSobre"
+        android:icon="@drawable/info"
+        android:title="Sobre" />
 </menu>

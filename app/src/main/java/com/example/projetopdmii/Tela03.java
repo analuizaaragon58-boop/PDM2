@@ -55,22 +55,31 @@ public class Tela03 extends AppCompatActivity implements View.OnClickListener {
         navigationView.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
             @Override
             public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
+                if (menuItem.getItemId() == R.id.idTelaQuiz) {
+                    drawerLayout.closeDrawers();
+                    startActivity(new Intent(Tela03.this, TelaHome.class));
+                    return false;
 
-                if (menuItem.getItemId() == R.id.idhome){
+                }
+                if (menuItem.getItemId() == R.id.idtela02) {
+                    drawerLayout.closeDrawers();
+                    startActivity(new Intent(Tela03.this, Tela02.class));
+                    return true;
+
+                }
+                if (menuItem.getItemId() == R.id.idtela03) {
+                    drawerLayout.closeDrawers();
+                    startActivity(new Intent(Tela03.this, Tela03.class));
+                    return true;
+                }
+                if (menuItem.getItemId() == R.id.idhome) {
                     drawerLayout.closeDrawers();
                     startActivity(new Intent(Tela03.this, TelaHome.class));
                     return true;
-
                 }
-                if (menuItem.getItemId() == R.id.idtela02){
+                if (menuItem.getItemId() == R.id.idTelaSobre) {
                     drawerLayout.closeDrawers();
-                    startActivity(new Intent(Tela03 .this, Tela02.class));
-                    return true;
-
-
-                }
-                if (menuItem.getItemId() == R.id.idtela03){
-                    drawerLayout.closeDrawers();
+                    startActivity(new Intent(Tela03.this, TelaSobre.class));
                     return true;
                 }
                 return false;

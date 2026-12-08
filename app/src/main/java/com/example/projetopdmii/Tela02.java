@@ -68,24 +68,32 @@ public class Tela02 extends AppCompatActivity implements MediaPlayer.OnCompletio
         navigationView.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
             @Override
             public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
-
-                if (menuItem.getItemId() == R.id.idhome){
+                if (menuItem.getItemId() == R.id.idTelaQuiz) {
                     drawerLayout.closeDrawers();
                     startActivity(new Intent(Tela02.this, TelaHome.class));
-                    return true;
+                    return false;
 
                 }
-                if (menuItem.getItemId() == R.id.idtela02){
+                if (menuItem.getItemId() == R.id.idtela02) {
                     drawerLayout.closeDrawers();
+                    startActivity(new Intent(Tela02.this, Tela02.class));
                     return true;
 
                 }
-                if (menuItem.getItemId() == R.id.idtela03){
+                if (menuItem.getItemId() == R.id.idtela03) {
                     drawerLayout.closeDrawers();
                     startActivity(new Intent(Tela02.this, Tela03.class));
                     return true;
-
-
+                }
+                if (menuItem.getItemId() == R.id.idhome) {
+                    drawerLayout.closeDrawers();
+                    startActivity(new Intent(Tela02.this, TelaHome.class));
+                    return true;
+                }
+                if (menuItem.getItemId() == R.id.idTelaSobre) {
+                    drawerLayout.closeDrawers();
+                    startActivity(new Intent(Tela02.this, TelaSobre.class));
+                    return true;
                 }
                 return false;
             }
